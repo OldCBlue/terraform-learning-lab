@@ -1,0 +1,13 @@
+# ============================================================
+# backend.hcl.example
+# 步骤：
+#   1. 运行 00-bootstrap/ 后，复制本文件 → backend.hcl
+#   2. 将下方 <PLACEHOLDER> 替换为 bootstrap outputs 的实际值
+#   3. backend.hcl 已在 .gitignore 中 — 不会上传到 GitHub
+# ============================================================
+
+bucket         = "<REPLACE: 00-bootstrap output → state_bucket_name>"
+key            = "lab06/network/terraform.tfstate"
+region         = "ap-northeast-1"
+encrypt        = true
+dynamodb_table = "<REPLACE: 00-bootstrap output → dynamodb_table_name>"

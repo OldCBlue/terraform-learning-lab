@@ -1,0 +1,48 @@
+flowchart TB
+    subgraph Network["🌐 网络层"]
+        VPC[VPC]
+        IGW[Internet Gateway]
+        Subnets[两个公有子网]
+        RouteTables[路由表（含关联）]
+    end
+
+    subgraph Security["🔒 安全组层"]
+        ALB_SG[ALB 安全组]
+        EC2_SG[EC2 安全组]
+    end
+
+    subgraph LB["⚖️ 负载均衡层"]
+        TG[目标组]
+        ALB[应用负载均衡器]
+        Listener[监听器]
+    end
+
+    subgraph ASG["📈 自动伸缩层"]
+        LT[启动模板]
+        ASG_Group[Auto Scaling Group]
+    end
+
+    VPC --> IGW
+    VPC --> Subnets
+    Subnets --> RouteTables
+    IGW --> RouteTables
+
+    VPC --> ALB_SG
+    VPC --> EC2_SG
+    ALB_SG --> EC2_SG
+
+    VPC --> TG
+    Subnets --> ALB
+    ALB_SG --> ALB
+    RouteTables --> ALB
+    IGW --> ALB     
+
+    TG --> Listener
+    ALB --> Listener
+
+    AMI[AMI 数据源] --> LT
+    EC2_SG --> LT
+    LT --> ASG_Group
+    TG --> ASG_Group
+    Subnets --> ASG_Group
+    Listener --> ASG_Group   

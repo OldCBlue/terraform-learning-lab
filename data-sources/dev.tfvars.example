@@ -1,0 +1,4 @@
+project_name = "shopping"
+environment  = "dev"
+db_password  = "REPLACE_WITH_YOUR_DEV_DB_PASSWORD"
+server_ports = [80, 443]

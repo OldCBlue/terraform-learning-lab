@@ -1,0 +1,38 @@
+# ============================================================
+# Terraform — 绝不提交到版本控制
+# ============================================================
+
+# Terraform 工作目录：Provider 二进制、缓存
+.terraform/
+.terraform.lock.hcl
+
+# State 文件：包含资源真实 ID 和明文敏感属性（密码、证书等）
+*.tfstate
+*.tfstate.*
+*.tfstate.backup
+
+# Crash 日志
+crash.log
+crash.*.log
+
+# Override 文件（本地调试用，不应共享）
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# Backend 配置（含 bucket 名称 / 账号 ID，不应硬编码在代码库）
+backend.hcl
+
+# IDE / OS
+.idea/
+.vscode/
+*.swp
+.DS_Store
+
+# ============================================================
+# 含敏感值的变量文件（明文密码，禁止提交）
+# 使用对应的 *.tfvars.example 作为模板
+# ============================================================
+data-sources/dev.tfvars
+data-sources/prod.tfvars

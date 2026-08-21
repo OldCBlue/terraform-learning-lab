@@ -1,0 +1,4 @@
+project_name = "shopping"
+environment  = "prod"
+db_password  = "REPLACE_WITH_YOUR_PROD_DB_PASSWORD"
+server_ports = [80, 443, 8080]
